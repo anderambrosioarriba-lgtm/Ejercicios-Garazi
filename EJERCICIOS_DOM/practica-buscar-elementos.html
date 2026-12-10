@@ -91,6 +91,9 @@
     // 7. Construye con map un array con los títulos en mayúsculas.
     //    Hazlo de dos formas: con spread [...] y con Array.from.
 
+      const titulos = [...document.querySelectorAll(".anuncio h3")].map(h3 => h3.textContent.toUpperCase());
+      const mayusculasSpread = [...h3List].map((h3) => h3.textContent.toUpperCase());
+      const mayusculasFrom = Array.from(h3List, (h3) => h3.textContent.toUpperCase());
     // 8. Encuentra el título "Vendo portátil", sube a su <li> con closest
     //    y muestra su atributo data-cat.
 
