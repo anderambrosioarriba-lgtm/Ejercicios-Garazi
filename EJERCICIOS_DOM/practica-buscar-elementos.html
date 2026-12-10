@@ -63,8 +63,14 @@
 
     // ============ BÁSICO ============
     // 1. Obtén el tablón por su id y muestra cuántos hijos tiene.
+      const tablon = document.getElementById("tablon");
+      console.log(tablon.children.length);
 
     // 2. Muestra el texto de todos los <h3> con getElementsByTagName y for...of.
+      const H3s = document.getElementsByTagName("h3");
+      for (const h3 of H3s) {
+        console.log(h3.textContent);
+      }
 
     // 3. Con getElementsByName, obtén el select de categorías y muestra cuántas
     //    opciones tiene. ¿Qué tipo de colección devuelve?
