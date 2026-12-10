@@ -125,6 +125,14 @@
     // 15. Escribe siguiente(li): devuelve el anuncio siguiente y, si es el
     //     último, vuelve al primero (navegación circular).
 
+          function siguiente(li) {
+      if (!li || !li.parentElement) return null;
+      if (li.nextElementSibling) {
+        return li.nextElementSibling;
+      }
+      return li.parentElement.firstElementChild;
+    }
+
   </script>
 </body>
 </html>
