@@ -99,7 +99,11 @@
 
     // 10. Desde la primera celda de la tabla, obtén la tabla con closest
     //     y cuenta las filas del tbody.
+      const primeraCelda = document.querySelector("td");
+      const tabla = primeraCelda.closest("table");
+      const filas = tabla.querySelectorAll("tbody tr");
 
+      console.log(filasTbody);
     // ============ RETO ============
     // 11. Guarda las <li> con getElementsByTagName y con querySelectorAll.
     //     Añade un anuncio con esta línea y vuelve a mostrar los dos length:
