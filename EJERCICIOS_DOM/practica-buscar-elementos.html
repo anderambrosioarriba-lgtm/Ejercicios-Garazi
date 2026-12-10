@@ -99,7 +99,11 @@
 
     // 10. Desde la primera celda de la tabla, obtén la tabla con closest
     //     y cuenta las filas del tbody.
+      const primeraCelda = document.querySelector("td");
+      const tabla = primeraCelda.closest("table");
+      const filas = tabla.querySelectorAll("tbody tr");
 
+      console.log(filas.length);
     // ============ RETO ============
     // 11. Guarda las <li> con getElementsByTagName y con querySelectorAll.
     //     Añade un anuncio con esta línea y vuelve a mostrar los dos length:
@@ -107,16 +111,41 @@
     //       '<li class="anuncio" data-cat="aviso"><h3>Nuevo</h3><p>…</p></li>');
     //     ¿Qué pasa? ¿Por qué?
 
+    const lista = document.querySelector("#tablon ul");
+    const porTag = lista.getElementsByTagName("li");
+    const porSelector = lista.querySelectorAll("li");
+
+    console.log("Antes -> Tag:", porTag.length, "| Selector:", porSelector.length);
+
+    const nuevoLi = document.createElement("li");
+    nuevoLi.innerHTML = "<h3>Nuevo aviso</h3><p>Texto del aviso.</p>";
+    lista.appendChild(nuevoLi);
+
+    console.log("Después -> Tag:", porTag.length, "| Selector:", porSelector.length);
+
     // 12. Escribe buscarAnuncios(categoria): devuelve un array con los títulos
     //     de esa categoría, o [] si no hay ninguno.
 
+      function buscarAnuncios(categoria) {
+      const items = document.querySelectorAll(`li[data-categoria="${categoria}"]`);
+      return Array.from(items)
+        .map((li) => li.querySelector("h3")?.textContent.trim())
+        .filter(Boolean);
+}
     // 13. Solo con atajos de document: muestra el título de la página, cuántos
     //     enlaces hay y el valor del campo "busqueda" del formulario "filtro".
 
+      console.log("Título:", document.title);
+      console.log("Número de enlaces:", document.links.length);
+      console.log("Valor búsqueda:", document.forms.filtro.elements.busqueda.value);
     // 14. Explica por qué este código es ineficiente y reescríbelo:
     //     for (let i = 0; i < document.querySelectorAll("h3").length; i++)
     //       console.log(document.querySelectorAll("h3")[i].textContent);
 
+        const titulos = document.querySelectorAll("h3");
+      for (let i = 0; i < titulos.length; i++) {
+        console.log(titulos[i].textContent);
+      }
     // 15. Escribe siguiente(li): devuelve el anuncio siguiente y, si es el
     //     último, vuelve al primero (navegación circular).
 
