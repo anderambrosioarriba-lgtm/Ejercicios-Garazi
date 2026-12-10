@@ -97,6 +97,13 @@
     // 9. Desde el primer anuncio, recorre sus hermanos con nextElementSibling
     //    en un while y muestra cada título.
 
+      let actual = document.querySelector("#tablon li");
+
+      while (actual) {
+        const h3 = actual.querySelector("h3");
+        if (h3) console.log(h3.textContent);
+        actual = actual.nextElementSibling;
+      }
     // 10. Desde la primera celda de la tabla, obtén la tabla con closest
     //     y cuenta las filas del tbody.
 
