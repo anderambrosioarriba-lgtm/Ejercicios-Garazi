@@ -81,9 +81,18 @@
 
     // 4. Busca un id que no exista y muestra el resultado. Intenta leer su
     //    textContent. Escribe la versión segura.
-
+      
+      const noExiste = document.getElementById("no-existe");
+      console.log(noExiste);
+      
+      console.log("El elemento no existe.");
+      
     // 5. Compara children.length y childNodes.length de la lista de anuncios.
     //    Explica la diferencia.
+    const lista = document.querySelector("#tablon ul");
+    
+    console.log("children:", lista.children.length);
+    console.log("childNodes:", lista.childNodes.length);
 
     // ============ APLICACIÓN ============
     // 6. Con un selector de atributo, obtén los anuncios de categoría "venta" y márcalos.
