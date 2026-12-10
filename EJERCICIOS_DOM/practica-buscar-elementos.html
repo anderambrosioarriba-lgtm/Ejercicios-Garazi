@@ -112,7 +112,9 @@
 
     // 13. Solo con atajos de document: muestra el título de la página, cuántos
     //     enlaces hay y el valor del campo "busqueda" del formulario "filtro".
-
+        console.log("Título:", document.title);
+        console.log("Número de enlaces:", document.links.length);
+        console.log("Valor búsqueda:", document.forms.filtro.elements.busqueda.value);
     // 14. Explica por qué este código es ineficiente y reescríbelo:
     //     for (let i = 0; i < document.querySelectorAll("h3").length; i++)
     //       console.log(document.querySelectorAll("h3")[i].textContent);
