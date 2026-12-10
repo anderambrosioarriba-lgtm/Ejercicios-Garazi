@@ -94,6 +94,13 @@
     // 8. Encuentra el título "Vendo portátil", sube a su <li> con closest
     //    y muestra su atributo data-cat.
 
+      const tituloPortatil = Array.from(document.querySelectorAll("h3"))
+      .find((h3) => h3.textContent.trim() === "Vendo portátil");
+
+      const liPortatil = tituloPortatil.closest("li");
+      
+      console.log(liPortatil.dataset.categoria);
+
     // 9. Desde el primer anuncio, recorre sus hermanos con nextElementSibling
     //    en un while y muestra cada título.
 
